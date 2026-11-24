@@ -1,0 +1,10 @@
+# Case working directories are large and fully reproducible from
+# base/ + the experiment's run.sh, so only the recipe and the summary
+# tables are tracked.
+exp*/cases/
+exp*/results/*.png
+exp*/results/*.json
+exp*/results/*.tsv
+READMEjp.md
+PARAMSjp.md
+NOTESjp.md

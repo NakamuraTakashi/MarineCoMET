@@ -1595,8 +1595,8 @@ CONTAINS
 !    Damage = exp( a_dam(n) * F_dam ) - 1.0d0   !Damage by ROS (F_dam)
 !    F_Zelm  = k_Zelm(n) * Damage
 
-    F_Zelm  = k_Zelm(n) * CORAL(ng)%ROS(n,i,j)*ZOOX(ng)%dens(n,i,j)
-!    F_Zelm  = 0.0d0
+!    F_Zelm  = k_Zelm(n) * CORAL(ng)%ROS(n,i,j)*ZOOX(ng)%dens(n,i,j)
+    F_Zelm  = 0.0d0
     
 !----- Zooxanthellae internal model -----
 

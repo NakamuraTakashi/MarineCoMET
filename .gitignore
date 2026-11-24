@@ -35,6 +35,7 @@
 *.png
 *.nc
 *.mp4
+*.eps
 *.log
 *.status
 *.pyc
