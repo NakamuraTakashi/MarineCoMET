@@ -8,6 +8,11 @@
 # case may patch any Fortran `parameter` (Rratio, T_A_*, ...) as freely as a
 # namelist variable, and cases can be built and run in parallel.
 #
+# What a case changed is written to <case>/changes.diff on every build_case:
+# a unified diff of cppdefs.h, coral_01.in and each patched src/ file against
+# the state they had when mkcase copied them (kept under <case>/.orig/), so
+# later edits to the shared src/ or base/ never leak into it.
+#
 # SAFETY: run_case always cd's into the case directory before launching a.exe.
 # The executable resolves OUTFILE_prefix relative to its *working directory*,
 # so launching it from anywhere else makes it write into that other directory.
@@ -24,10 +29,10 @@ BASE_DIR="$EXP_ROOT/base"
 POSTPROC="$PROJ_ROOT/postproc/python/plot_csv_timeseries.py"
 
 # Compile order matters (module dependencies).  Same list as Projects/*/run_win.sh.
-SRC_FILES="mod_calendar.f90 mod_geochem.F mod_reef_ecosys_param.F mod_aquaculture.F \
+SRC_FILES="mod_calendar.f90 mod_geochem.F mod_marine_comet_param.F mod_aquaculture.F \
 mod_param.F mod_reef_flow.F mod_heat.F mod_decomposition.F mod_foodweb.F \
 mod_sedecosys.F mod_deb_model.F mod_bivalve.F mod_coral.F mod_macroalgae.F \
-mod_seagrass.F mod_reef_ecosys.F mod_input.F mod_output.F main.F"
+mod_seagrass.F mod_marine_comet.F mod_input.F mod_output.F main.F"
 
 FFLAGS="${FFLAGS:--fbounds-check -ffree-form -O3}"
 
@@ -39,8 +44,9 @@ mkcase() {
     local d="$1"
     [ -n "$d" ] || { echo "mkcase: no directory given" >&2; return 1; }
     rm -rf "$d"
-    mkdir -p "$d/src" "$d/output"
+    mkdir -p "$d/src" "$d/output" "$d/.orig/src"
     cp "$BASE_DIR/cppdefs.h" "$BASE_DIR/coral_01.in" "$d/"
+    cp "$BASE_DIR/cppdefs.h" "$BASE_DIR/coral_01.in" "$d/.orig/"
     cp "$SRC_DIR"/*.F "$SRC_DIR"/*.f90 "$d/src/"
     # Force the output inside the case directory, whatever base/ says.
     sed -i -E "s|^([[:space:]]*OUTFILE_prefix[[:space:]]*=).*|\1 'output/run'|" \
@@ -73,6 +79,8 @@ src_set() {
     local d="$1" f="$2"; shift 2
     local p="$d/src/$f" a b
     [ -f "$p" ] || { echo "src_set: no such file $p" >&2; return 1; }
+    # Keep the snapshot as mkcase left it, for changes.diff.
+    [ -f "$d/.orig/src/$f" ] || cp -p "$p" "$d/.orig/src/$f" || return 1
     a=$(md5sum "$p" | cut -d' ' -f1)
     sed -i -E "$@" "$p" || return 1
     b=$(md5sum "$p" | cut -d' ' -f1)
@@ -148,11 +156,35 @@ steady_forcing() {
 
 # ------------------------------------------------------------- build & run
 
+# case_diff <casedir>
+#   Write <casedir>/changes.diff: everything this case changed relative to the
+#   base/ + src/ snapshot taken by mkcase.  build_case calls it; it can also be
+#   run by hand after editing a case.
+case_diff() {
+    local d="$1" f r out
+    out="$d/changes.diff"
+    [ -d "$d/.orig" ] || { echo "case_diff: no $d/.orig (case predates changes.diff)" >&2
+                           return 1; }
+    : > "$out"
+    for f in cppdefs.h coral_01.in; do
+        diff -u --label "a/$f" --label "b/$f" "$d/.orig/$f" "$d/$f" >> "$out"
+        r=$?; [ $r -gt 1 ] && return 1
+    done
+    for f in "$d"/.orig/src/*; do
+        [ -f "$f" ] || continue
+        f=${f##*/}
+        diff -u --label "a/src/$f" --label "b/src/$f" "$d/.orig/src/$f" "$d/src/$f" >> "$out"
+        r=$?; [ $r -gt 1 ] && return 1
+    done
+    return 0
+}
+
 # build_case <casedir>
 build_case() {
     local d; d=$(cd "$1" && pwd) || return 1
     local objs="" f
     for f in $SRC_FILES; do objs="$objs src/$f"; done
+    case_diff "$d" || echo "build_case: could not write $d/changes.diff" >&2
     (
         cd "$d" || exit 1
         # shellcheck disable=SC2086

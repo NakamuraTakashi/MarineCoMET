@@ -66,13 +66,13 @@ module mod_geochem
 !                is itself a model output that moves with pH and photosynthesis.
 !                Revisit before using CORAL_ZOOXANTHELLAE for anything.
                                           ! iCt      iC13             iD47 (clumped isotope)              
-  real(8), parameter :: aC_phot(3)     = [ 1.0d0, -20.0d-3 +1.0d0, -20.0d-3 +1.0d0 ]
-  real(8), parameter :: aC_phot_crl(3) = [ 1.0d0, -17.0d-3 +1.0d0, -17.0d-3 +1.0d0 ]
-  real(8), parameter :: aC_phot_zox(3) = [ 1.0d0,  -8.4d-3 +1.0d0,  -8.4d-3 +1.0d0 ] !!!!! PROVISIONAL
+  real(8), parameter :: aC_phot(3)     = [ 1.0d0, 20.0d-3 +1.0d0, 20.0d-3 +1.0d0 ]
+  real(8), parameter :: aC_phot_crl(3) = [ 1.0d0, 17.0d-3 +1.0d0, 17.0d-3 +1.0d0 ]
+  real(8), parameter :: aC_phot_zox(3) = [ 1.0d0,  8.4d-3 +1.0d0,  8.4d-3 +1.0d0 ] !!!!! PROVISIONAL
 !  real(8), parameter :: aC_resp(3) = [ 1.0d0,   0.0d-3 +1.0d0,   0.0d-3 +1.0d0 ]
-  real(8), parameter :: aC_calc(3) = [ 1.0d0,   2.7d-3 +1.0d0,   2.7d-3 +1.0d0 ] 
-  real(8), parameter :: aC_co2 (3) = [ 1.0d0,  -7.0d-3 +1.0d0,  -7.0d-3 +1.0d0 ] !!!!! To Be Confirmed. Maybe ~-8-4.4
-  real(8), parameter :: aC_grz (3) = [ 1.0d0,   0.8d-3 +1.0d0,           1.0d0 ]
+  real(8), parameter :: aC_calc(3) = [ 1.0d0,  -2.7d-3 +1.0d0,  -2.7d-3 +1.0d0 ] 
+  real(8), parameter :: aC_co2 (3) = [ 1.0d0,   7.0d-3 +1.0d0,   7.0d-3 +1.0d0 ] !!!!! To Be Confirmed. Maybe ~-8-4.4
+  real(8), parameter :: aC_grz (3) = [ 1.0d0,  -0.7d-3 +1.0d0,           1.0d0 ]
 #endif
 
 !----- Nitrogen isotope fractionation ------------------------
@@ -85,12 +85,12 @@ module mod_geochem
   real(8), parameter :: aN_denitr(2) = [ 1.0d0, 1.0d0 ]
 #else
                                         ! iNt         iN15         
-  real(8), parameter :: aNO3_phot(2) = [ 1.0d0, -10.0d-3 +1.0d0 ] ! NO3 assimilation by phytoplankton !!!! To Be Confirmed
-  real(8), parameter :: aNH4_phot(2) = [ 1.0d0,  -5.0d-3 +1.0d0 ] ! NH4 assimilation by phytoplankton !!!! To Be Confirmed
-  real(8), parameter :: aN_grz   (2) = [ 1.0d0,   3.4d-3 +1.0d0 ] ! condensation
+  real(8), parameter :: aNO3_phot(2) = [ 1.0d0,   5.0d-3 +1.0d0 ] ! NO3 assimilation by phytoplankton !!!! To Be Confirmed
+  real(8), parameter :: aNH4_phot(2) = [ 1.0d0,  10.0d-3 +1.0d0 ] ! NH4 assimilation by phytoplankton !!!! To Be Confirmed
+  real(8), parameter :: aN_grz   (2) = [ 1.0d0,  -3.4d-3 +1.0d0 ] ! condensation
   real(8), parameter :: aN_N2fix (2) = [ 1.0d0,   1.0d-3 +1.0d0 ] ! nitrogen fixation (N2 -> NH4) !!!! To be confirmed
-  real(8), parameter :: aN_nitr  (2) = [ 1.0d0, -35.0d-3 +1.0d0 ] ! nitrification (NH4 -> NO3) ! To be confirmed
-  real(8), parameter :: aN_denitr(2) = [ 1.0d0, -20.0d-3 +1.0d0 ] ! denitrification (NO3 -> N2) ! To be confirmed
+  real(8), parameter :: aN_nitr  (2) = [ 1.0d0,  20.0d-3 +1.0d0 ] ! nitrification (NH4 -> NO3) ! To be confirmed
+  real(8), parameter :: aN_denitr(2) = [ 1.0d0,  25.0d-3 +1.0d0 ] ! denitrification (NO3 -> N2) ! To be confirmed
 #endif
 
 !----- Sulfur isotope fractionation ------------------------

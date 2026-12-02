@@ -1659,8 +1659,8 @@ CONTAINS
 
 !----- Summing Fluxes (nmol cm-2 s-1)--------------------------
     F_DOcoe = F_DOcoe + CORAL(ng)%Pg(n,i,j)
-    F_QCe(:)    = F_QCe(:)    + CORAL(ng)%Pg(n,i,j) *rDICcoe(:)*aC_phot_crl(1:N_Csp)
-    F_DICcoe(:) = F_DICcoe(:) - CORAL(ng)%Pg(n,i,j) *rDICcoe(:)*aC_phot_crl(1:N_Csp)
+    F_QCe(:)    = F_QCe(:)    + CORAL(ng)%Pg(n,i,j) *rDICcoe(:)/aC_phot_crl(1:N_Csp)
+    F_DICcoe(:) = F_DICcoe(:) - CORAL(ng)%Pg(n,i,j) *rDICcoe(:)/aC_phot_crl(1:N_Csp)
 
 # endif
 
@@ -1984,7 +1984,7 @@ CONTAINS
 
 !----- Summing Fluxes (nmol cm-2 s-1)--------------------------
     F_TAcal = F_TAcal - 2.0d0*CORAL(ng)%G(n,i,j)
-    F_DICcal(:) = F_DICcal(:) - CORAL(ng)%G(n,i,j) *aC_calc(1:N_Csp)*rDICcal(:)
+    F_DICcal(:) = F_DICcal(:) - CORAL(ng)%G(n,i,j) /aC_calc(1:N_Csp)*rDICcal(:)
 
 
 !======================================================================
@@ -2149,7 +2149,7 @@ CONTAINS
     d13C_QCr     = delta_from_Ci_Ct( CORAL(ng)%QCr(iC13,n,i,j), CORAL(ng)%QCr(iCt,n,i,j), R13C_VPDB )
     d13C_QCh     = delta_from_Ci_Ct( CORAL(ng)%QCh(iC13,n,i,j), CORAL(ng)%QCh(iCt,n,i,j), R13C_VPDB )
 
-    d13C_G       = delta_from_Ci_Ct(  CORAL(ng)%G(n,i,j)*aC_calc(iC13)*rDICcal(iC13) &
+    d13C_G       = delta_from_Ci_Ct(  CORAL(ng)%G(n,i,j)/aC_calc(iC13)*rDICcal(iC13) &
                                     , CORAL(ng)%G(n,i,j), R13C_VPDB  )
 
 #  endif
@@ -2167,7 +2167,7 @@ CONTAINS
 !   was undefined on the first call and one substep stale on later ones.
 
     S_PFD_dt(n)  = S_PFD_dt(n)+PFD*dt
-    S_Gn_dt(:,n) = S_Gn_dt(:,n)+CORAL(ng)%G (n,i,j)*aC_calc(1:N_Csp)*rDICcal(:) *dt
+    S_Gn_dt(:,n) = S_Gn_dt(:,n)+CORAL(ng)%G (n,i,j)/aC_calc(1:N_Csp)*rDICcal(:) *dt
     S_Pg_dt(n)   = S_Pg_dt(n)+CORAL(ng)%Pg(n,i,j)*dt
     S_R_dt(n)    = S_R_dt(n) +CORAL(ng)%R(n,i,j) *dt
 #  if defined CARBON_ISOTOPE
@@ -2614,7 +2614,7 @@ CONTAINS
       
 !----- CO2 fixation rate (pmol cell-1 s-1) ---------------------------
 
-    F_zCO2(:) = F_zCO2(:) - ZOOX(ng)%Pg(n,i,j) *aC_phot_zox(1:N_Csp)*rCO2(:)   ! rCO2: referenced to CO2(aq), not bulk DIC
+    F_zCO2(:) = F_zCO2(:) - ZOOX(ng)%Pg(n,i,j) /aC_phot_zox(1:N_Csp)*rCO2(:)   ! rCO2: referenced to CO2(aq), not bulk DIC
 
 !----- peroxynitrite (ONOO-) flux (nmol cm-2 s-1)------------------------------------
 !

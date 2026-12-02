@@ -5,9 +5,9 @@
 #
 #     expNN_short_name/
 #       run.sh        edit this: defines the cases and what each one changes
-#       NOTES.md      the question, the design, and the result
+#       NOTESjp.md    the question, the design, and the result
 #       cases/        one directory per case (created by run.sh, not committed)
-#       results/      summary.tsv and figures (summary.tsv IS committed)
+#       results/      summary.tsv and figures (not committed; see .gitignore)
 set -e
 name="$1"
 desc="${2:-TODO: one-line description}"
@@ -20,7 +20,7 @@ mkdir -p "$d/cases" "$d/results"
 
 cat > "$d/run.sh" <<'TEMPLATE'
 #!/bin/bash
-# See NOTES.md for the question this experiment answers.
+# See NOTESjp.md for the question this experiment answers.
 set -e
 cd "$(dirname "$0")"
 . ../bin/lib.sh
@@ -45,7 +45,7 @@ analyze "${CASES[@]}" -o results/summary.tsv --json results/summary.json
 TEMPLATE
 chmod +x "$d/run.sh"
 
-cat > "$d/NOTES.md" <<EOF
+cat > "$d/NOTESjp.md" <<EOF
 # exp$name — $desc
 
 ## 問い
@@ -71,4 +71,4 @@ TODO
 EOF
 
 echo "created $d"
-echo "  edit $d/run.sh and $d/NOTES.md, then: (cd $d && ./run.sh)"
+echo "  edit $d/run.sh and $d/NOTESjp.md, then: (cd $d && ./run.sh)"
